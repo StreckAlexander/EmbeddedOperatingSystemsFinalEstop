@@ -1,0 +1,52 @@
+{
+  "version": 4,
+  "author": "Alex Streck",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 130,
+      "left": 380,
+      "attrs": { "color": "red", "bounce": "0", "key": "i" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 210,
+      "left": 380,
+      "attrs": { "color": "green", "bounce": "0", "key": "r" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 30, "left": 380, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 10, "left": 510, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 90, "left": 380, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 70, "left": 510, "attrs": { "color": "red" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 340, "left": 40, "attrs": {} }
+  ],
+  "connections": [
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+
+    [ "nucleo:D2", "btn1:2.l", "green", [] ],
+    [ "nucleo:GND.9", "btn1:1.l", "black", [] ],
+
+    [ "nucleo:D5", "btn2:2.l", "blue", [] ],
+    [ "nucleo:GND.9", "btn2:1.l", "black", [] ],
+
+    [ "nucleo:D3", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "nucleo:GND.9", "black", [] ],
+
+    [ "nucleo:D4", "r2:1", "red", [] ],
+    [ "r2:2", "led2:A", "red", [] ],
+    [ "led2:C", "nucleo:GND.9", "black", [] ],
+
+    [ "pot1:GND", "nucleo:GND.5", "black", [] ],
+    [ "pot1:VCC", "nucleo:3V3.2", "red", [] ],
+    [ "pot1:SIG", "nucleo:A0", "orange", [] ],
+
+    [ "nucleo:D7", "nucleo:D2", "purple", [] ]
+  ],
+  "dependencies": {}
+}
